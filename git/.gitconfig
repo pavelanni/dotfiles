@@ -1,0 +1,83 @@
+[user]
+	name = Pavel Anni
+	email = pavelanni@gmail.com
+
+[core]
+	editor = vim
+	excludesfile = ~/.gitignore_global
+	autocrlf = input
+
+[init]
+	defaultBranch = main
+
+[pull]
+	rebase = false
+
+[push]
+	default = simple
+	autoSetupRemote = true
+
+[alias]
+	# Short status
+	st = status -sb
+
+	# Short log
+	lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+
+	# Show last commit
+	last = log -1 HEAD --stat
+
+	# List aliases
+	aliases = config --get-regexp ^alias\\.
+
+	# Amend last commit
+	amend = commit --amend --no-edit
+
+	# Undo last commit (keep changes)
+	undo = reset HEAD~1 --mixed
+
+	# Discard changes in working directory
+	discard = checkout --
+
+	# List branches sorted by last modified
+	branches = branch --sort=-committerdate
+
+	# Show diff of staged changes
+	staged = diff --cached
+
+	# Show diff of unstaged changes
+	unstaged = diff
+
+	# Quick commit with message
+	cm = commit -m
+
+	# Quick commit all changes with message
+	cam = commit -am
+
+	# Pull with rebase
+	pr = pull --rebase
+
+	# Checkout
+	co = checkout
+
+	# Create and checkout new branch
+	cob = checkout -b
+
+[color]
+	ui = auto
+
+[diff]
+	tool = vimdiff
+
+[merge]
+	tool = vimdiff
+
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+
+# Include local config if it exists
+[include]
+	path = ~/.gitconfig.local
